@@ -1,0 +1,171 @@
+@import "tailwindcss";
+
+/* ---------- Tokens. One palette, drawn from the warm oak and limewash in the photography. ---------- */
+:root {
+  color-scheme: dark;
+  --c-canvas: #16120f;
+  --c-surface: #1f1a16;
+  --c-line: #3a322b;
+  --c-fg: #f2ebe0;
+  --c-muted: #b3a897;
+  --c-accent: #d19a66;
+  --c-onaccent: #1a130d;
+  --c-glow: 209, 154, 102;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --c-canvas: #f4efe7;
+  --c-surface: #fbf8f3;
+  --c-line: #ddd3c4;
+  --c-fg: #241e18;
+  --c-muted: #6b6055;
+  --c-accent: #9b5530;
+  --c-onaccent: #fffaf3;
+  --c-glow: 155, 85, 48;
+}
+
+@theme {
+  --color-canvas: var(--c-canvas);
+  --color-surface: var(--c-surface);
+  --color-line: var(--c-line);
+  --color-fg: var(--c-fg);
+  --color-muted: var(--c-muted);
+  --color-accent: var(--c-accent);
+  --color-onaccent: var(--c-onaccent);
+
+  --font-display: "Instrument Serif", Georgia, serif;
+  --font-sans: "Hanken Grotesk", system-ui, sans-serif;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@utility btn-primary {
+  @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-accent px-6 py-3 text-base font-medium text-onaccent transition-[transform,box-shadow] duration-300 hover:-translate-y-px hover:shadow-[0_10px_30px_-12px_rgb(var(--c-glow)/0.7)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent;
+}
+
+@utility btn-ghost {
+  @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-fg/30 px-6 py-3 text-base font-medium text-fg transition-colors duration-300 hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent;
+}
+
+/* Sentence case, small: a caption, not template chrome. */
+@utility eyebrow {
+  @apply text-sm font-medium text-accent;
+}
+
+@utility card {
+  @apply rounded-2xl border border-line bg-surface;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--c-canvas);
+  color: var(--c-fg);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--c-accent);
+  outline-offset: 4px;
+}
+
+::selection {
+  background: var(--c-accent);
+  color: var(--c-onaccent);
+}
+
+/* Shimmer while an image loads */
+.shimmer {
+  background: linear-gradient(100deg, transparent 30%, rgb(var(--c-glow) / 0.12) 50%, transparent 70%);
+  background-size: 200% 100%;
+  animation: shimmer 1.6s linear infinite;
+}
+@keyframes shimmer {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}
+
+/* Hero photo drifts slowly, only while visible */
+.kenburns {
+  animation: kenburns 30s ease-in-out infinite alternate;
+}
+@keyframes kenburns {
+  from { transform: scale(1.02); }
+  to { transform: scale(1.08); }
+}
+
+/* Cursor spotlight on cards: set --mx / --my from JavaScript */
+.spotlight {
+  position: relative;
+  isolation: isolate;
+}
+.spotlight::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgb(var(--c-glow) / 0.12), transparent 60%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+.spotlight:hover::after {
+  opacity: 1;
+}
+
+/* Underline for links; drawn in on hover and when current page */
+.link-underline {
+  position: relative;
+}
+.link-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -3px;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.4s var(--ease-out);
+}
+.link-underline:hover::after,
+.link-underline[aria-current="page"]::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* Custom cursor: desktop with a fine pointer only */
+@media (pointer: fine) {
+  html.has-cursor,
+  html.has-cursor a,
+  html.has-cursor button {
+    cursor: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  body,
+  .kenburns,
+  .shimmer {
+    animation: none;
+    transition: none;
+  }
+}
+
+/* Dark/light switch: a smooth cross-fade of the whole page */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.7s;
+  animation-timing-function: var(--ease-out);
+}

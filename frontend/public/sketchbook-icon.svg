@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <g stroke="#000" stroke-width="14" stroke-linejoin="round" stroke-linecap="round">
+    <!-- book cover -->
+    <path d="M28 14 H300 Q330 14 330 44 V470 Q330 498 300 498 H44 Q14 498 14 468 V44 Q14 14 28 14 Z" fill="#00aaf0"/>
+    <!-- spine shade -->
+    <path d="M300 14 Q330 14 330 44 V470 Q330 498 300 498 H290 Q300 490 300 470 V44 Q300 22 290 14 Z" fill="#0077c0" stroke="none"/>
+    <!-- bookmark ribbon top-right -->
+    <path d="M340 18 H420 Q440 18 440 40 V160 H340 Z" fill="#5f7a88"/>
+    <!-- top and bottom lines -->
+    <path d="M60 42 H250" fill="none"/>
+    <path d="M275 42 H300" fill="none"/>
+    <path d="M45 465 H85" fill="none"/>
+    <path d="M100 465 H240" fill="none"/>
+    <!-- armchair -->
+    <path d="M60 200 Q60 190 75 190 H140 Q155 190 155 205 V295 H60 Z" fill="#f44336"/>
+    <path d="M140 200 Q155 190 155 205 V295 H140 Z" fill="#c62828" stroke="none"/>
+    <path d="M48 290 H165 V330 H48 Z" fill="#f44336"/>
+    <circle cx="50" cy="296" r="16" fill="#c62828"/>
+    <circle cx="160" cy="296" r="16" fill="#c62828"/>
+    <path d="M70 335 V370 M125 335 V370 M145 335 V370" fill="none" stroke="#7b4a2c" stroke-width="22" stroke-linecap="butt"/>
+    <!-- floor lamp -->
+    <path d="M212 115 H298 L318 190 H190 Z" fill="#ffe0b2"/>
+    <rect x="228" y="190" width="22" height="145" fill="#ffd500" stroke="none"/>
+    <path d="M190 335 H290 L300 372 H180 Z" fill="#78909c"/>
+    <!-- pencil, drawn pointing left then rotated into place -->
+    <g transform="translate(262 448) rotate(-49)">
+      <path d="M0 0 L60 -25 V25 Z" fill="#ffe0b2"/>
+      <path d="M0 0 L22 -9 L22 9 Z" fill="#000" stroke="none"/>
+      <rect x="60" y="-25" width="230" height="50" fill="#ffdd00"/>
+      <rect x="60" y="5" width="230" height="20" fill="#ffc107" stroke="none"/>
+      <rect x="290" y="-25" width="45" height="50" rx="12" fill="#f44336"/>
+      <rect x="310" y="-25" width="25" height="50" rx="12" fill="#c62828" stroke="none"/>
+    </g>
+  </g>
+</svg>
