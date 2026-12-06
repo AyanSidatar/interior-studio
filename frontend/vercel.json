@@ -1,13 +1,7 @@
 {
   "rewrites": [
-    {
-      "source": "/api/:path*",
-      "destination": "https://interior-studio.onrender.com/api/:path*"
-    },
-    {
-      "source": "/media/:path*",
-      "destination": "https://interior-studio.onrender.com/media/:path*"
-    },
+    { "source": "/api/:path*", "destination": "https://interior-studio-mrh4.onrender.com/api/:path*" },
+    { "source": "/media/:path*", "destination": "https://interior-studio-mrh4.onrender.com/media/:path*" },
     { "source": "/(.*)", "destination": "/index.html" }
   ]
 }
