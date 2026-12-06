@@ -10,4 +10,4 @@ urlpatterns = [
     path("api/", include("studio.urls")),
     path("robots.txt", robots_txt),
     path("sitemap.xml", sitemap_xml),
-] + [re_path(rf"^{settings.MEDIA_URL.lstrip('/')}(?P<path>.*)$", serve_media)]
+] + [re_path(rf"^{settings.MEDIA_URL.lstrip('/')}(?P<path>.*)$", serve_media)]  # shortcut: Django serves media itself, fine for a portfolio; move uploads to object storage for real traffic
