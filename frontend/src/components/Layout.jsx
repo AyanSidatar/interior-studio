@@ -3,6 +3,7 @@ import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { useApi } from "../hooks";
 import { applyTheme, getStoredTheme } from "../theme";
+import ChatWidget from "./ChatWidget";
 import Cursor from "./Cursor";
 import SmoothScroll from "./SmoothScroll";
 
@@ -136,6 +137,8 @@ export default function Layout() {
       <main id="main" className="flex-1">
         <Outlet />
       </main>
+
+      {site?.chat_enabled && <ChatWidget greeting={site.chat_greeting} />}
 
       <footer className="mt-24 border-t border-line bg-surface">
         <div className="mx-auto grid max-w-[1280px] gap-10 px-5 py-14 md:grid-cols-12 md:px-8">

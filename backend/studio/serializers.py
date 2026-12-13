@@ -21,6 +21,8 @@ class SiteSettingsSerializer(serializers.ModelSerializer):
             "instagram_url",
             "hero_video_url",
             "walkthrough_video_url",
+            "chat_enabled",
+            "chat_greeting",
         ]
 
     def get_hero_video_url(self, obj):

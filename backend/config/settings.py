@@ -80,8 +80,16 @@ REST_FRAMEWORK = {
     "DEFAULT_PERMISSION_CLASSES": ["rest_framework.permissions.AllowAny"],
     "DEFAULT_RENDERER_CLASSES": ["rest_framework.renderers.JSONRenderer"],
     # Anti-spam limit for the public enquiry form only.
-    "DEFAULT_THROTTLE_RATES": {"leads": os.environ.get("LEAD_RATE_LIMIT", "10/hour")},
+    "DEFAULT_THROTTLE_RATES": {
+        "leads": os.environ.get("LEAD_RATE_LIMIT", "10/hour"),
+        "chat": os.environ.get("CHAT_RATE_LIMIT", "30/hour"),
+    },
 }
+
+# Visitor chat (Gemini). Keys and limits come from the environment, never from the admin panel.
+LLM_API_KEY = os.environ.get("LLM_API_KEY", "")
+LLM_MODEL = os.environ.get("LLM_MODEL", "gemini-3.5-flash-lite")
+CHAT_DAILY_CAP = int(os.environ.get("CHAT_DAILY_CAP", "500"))
 
 CORS_ALLOWED_ORIGINS = [FRONTEND_URL]
 

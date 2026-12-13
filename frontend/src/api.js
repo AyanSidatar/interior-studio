@@ -26,3 +26,6 @@ export async function api(path, options = {}) {
 
 export const postLead = (payload) =>
   api("/leads/", { method: "POST", body: JSON.stringify(payload) });
+
+export const postChat = (messages) =>
+  api("/chat/", { method: "POST", body: JSON.stringify({ messages }) });
