@@ -11,4 +11,5 @@ urlpatterns = [
     path("posts/", views.PostListView.as_view(), name="posts"),
     path("posts/<slug:slug>/", views.PostDetailView.as_view(), name="post-detail"),
     path("leads/", views.LeadCreateView.as_view(), name="leads"),
+    path("chat/", views.ChatView.as_view(), name="chat"),
 ]

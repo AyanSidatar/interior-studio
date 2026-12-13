@@ -89,3 +89,20 @@ frontend/
     components/      Layout, LeadForm, ProjectCard, LazyImage, Seo, Testimonials
     api.js, hooks.js API client and data hook
 ```
+
+## Visitor chat
+
+A chat widget on every page answers visitor questions from the studio's own content (services, prices, published projects and journal posts). When a visitor asks to be contacted, the bot collects their details and saves an enquiry, which is emailed to the studio like the contact form.
+
+**Admin switches (Site settings):** turn the chat on or off, and change the greeting message.
+
+**Environment variables (never commit keys):**
+
+| Variable | Purpose | Default |
+|---|---|---|
+| `LLM_API_KEY` | Gemini API key from Google AI Studio. Without it the chat replies "unavailable". | empty |
+| `LLM_MODEL` | Gemini model name. Check Google's current model list before changing it. | `gemini-3.5-flash-lite` |
+| `CHAT_RATE_LIMIT` | Per-visitor limit. | `30/hour` |
+| `CHAT_DAILY_CAP` | Total chat requests per day, per server process. | `500` |
+
+**Limits:** the bot only knows what is in the database, so keep service prices and project summaries up to date. The daily cap is kept in memory per process; use a shared cache such as Redis when running several workers.

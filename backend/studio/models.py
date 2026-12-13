@@ -65,6 +65,16 @@ class SiteSettings(models.Model):
         help_text="MP4 that plays as you scroll through the walkthrough section. Use short clips with a keyframe every few frames.",
     )
 
+    chat_enabled = models.BooleanField(
+        default=True,
+        help_text="Show the visitor chat on every page.",
+    )
+    chat_greeting = models.CharField(
+        max_length=200,
+        default="Hi! Ask me about our services, prices or projects.",
+        help_text="The first message visitors see in the chat.",
+    )
+
     class Meta:
         verbose_name = "site settings"
         verbose_name_plural = "site settings"
